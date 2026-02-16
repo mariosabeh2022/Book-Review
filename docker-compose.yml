@@ -1,0 +1,31 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: book_review_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: laravel_book_review
+    ports:
+      - "3307:3306"
+    volumes:
+      - book_review_data:/var/lib/mysql
+    networks:
+      - book_review_network
+
+  adminer:
+    image: adminer
+    container_name: book_review_adminer
+    restart: unless-stopped
+    ports:
+      - "8081:8080"
+    depends_on:
+      - db
+    networks:
+      - book_review_network
+
+volumes:
+  book_review_data:
+
+networks:
+  book_review_network:
